@@ -1,0 +1,4 @@
+1. keep console for only input output no logic other then that
+2. interact via game make other fields private and keep only one method called play to be public.
+3. as draw will be same across any strategy but winning can changes thats why taking winning strategy as strategy desing patter.
+4. keep things private final in board and use getter for only variables not object or arrays as there content can be changed
