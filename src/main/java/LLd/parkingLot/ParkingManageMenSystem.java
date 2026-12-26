@@ -1,0 +1,60 @@
+package LLd.parkingLot;
+
+import LLd.parkingLot.entities.ParkingBuilding;
+import LLd.parkingLot.entities.ParkingSlot;
+import LLd.parkingLot.entities.Ticket;
+import LLd.parkingLot.factory.vehicleFactory.vehicle;
+import LLd.parkingLot.paymentStrategy.PaymentStrategy;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+
+public class ParkingManageMenSystem {
+
+    private ParkingBuilding building;
+
+
+    public  ParkingManageMenSystem(ParkingBuilding building){
+        this.building=building;
+
+    }
+
+
+    public  Ticket getParkingSlot(vehicle vehicle){
+        ParkingSlot slot=building.getNearestSlotFreeForParking(vehicle);
+        Ticket ticket=null;
+        if(slot!=null){
+            
+             ticket=parkInSlot(vehicle,slot);
+            printTicket(ticket);
+            
+        }
+        else {
+            System.out.println("Parking not available sorry");
+        }
+        return  ticket;
+    }
+    public  Ticket parkInSlot(vehicle vehicle,ParkingSlot slot){
+        slot.setOccupied(true);
+        slot.setVehicletype(vehicle);
+        Ticket ticket=new Ticket(slot);
+        return ticket;
+    }
+    public void printTicket(Ticket ticket){
+        System.out.println("----- Info -------- ");
+        System.out.println("Entry time: "+ ticket.entryTime.toString());
+        System.out.println(ticket.slot.getParkingType());
+    }
+    
+    public  void checkOut(Ticket ticket,PaymentStrategy paymentStrategy){
+        LocalDateTime entryTime=ticket.entryTime;
+        LocalDateTime exitTime=LocalDateTime.now();
+        long hoursBetween = ChronoUnit.MINUTES.between(
+                entryTime,
+                exitTime
+        );
+        paymentStrategy.processPayment(hoursBetween*10);
+        ticket.slot.setOccupied(false);
+        //Logic for
+    }
+}
