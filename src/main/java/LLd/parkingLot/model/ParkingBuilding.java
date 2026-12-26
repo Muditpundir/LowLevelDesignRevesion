@@ -1,6 +1,6 @@
-package LLd.parkingLot.entities;
+package LLd.parkingLot.model;
 
-import LLd.parkingLot.factory.vehicleFactory.vehicle;
+import LLd.parkingLot.vehicleFactory.vehicle;
 
 import java.util.ArrayList;
 import java.util.List;

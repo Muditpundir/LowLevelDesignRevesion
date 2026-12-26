@@ -1,4 +1,4 @@
-package LLd.parkingLot.entities;
+package LLd.parkingLot.model;
 
 public enum ParkingType {
     BIKE(10),CAR(20),TRUCK(40);

@@ -1,18 +1,8 @@
 package org.example;
 
-import LLd.TicTacToe.Console.TicTacToeConsole;
-import LLd.TicTacToe.Entity.User;
-import LLd.TicTacToe.gameRules.GameRule;
-import LLd.TicTacToe.gameRules.TicTacToeGameRules;
-import LLd.TicTacToeV2.console.TicTacToeGameConsole;
-import LLd.TicTacToeV2.context.Game;
-import LLd.TicTacToeV2.entities.Board;
-import LLd.TicTacToeV2.entities.Player;
-import LLd.TicTacToeV2.strategy.DiagonalWinning;
-import LLd.parkingLot.ParkingManageMenSystem;
-import LLd.parkingLot.entities.*;
-import LLd.parkingLot.factory.vehicleFactory.VehicleFactory;
-import LLd.parkingLot.factory.vehicleFactory.vehicle;
+import LLd.parkingLot.service.ParkingManageMenSystem;
+import LLd.parkingLot.model.*;
+import LLd.parkingLot.vehicleFactory.VehicleFactory;
 import LLd.parkingLot.paymentStrategy.UPI;
 
 import java.util.ArrayList;

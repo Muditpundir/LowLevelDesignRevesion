@@ -1,11 +1,8 @@
-package LLd.parkingLot.entities;
+package LLd.parkingLot.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
-
-import LLd.parkingLot.factory.vehicleFactory.vehicle;
 
 
 public class Ticket {

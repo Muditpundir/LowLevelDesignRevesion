@@ -1,6 +1,6 @@
-package LLd.parkingLot.factory.vehicleFactory;
+package LLd.parkingLot.vehicleFactory;
 
-import LLd.parkingLot.entities.ParkingType;
+import LLd.parkingLot.model.ParkingType;
 
 public class Truck extends   vehicle{
     @Override

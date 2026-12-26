@@ -1,4 +1,4 @@
-package LLd.parkingLot.entities;
+package LLd.parkingLot.model;
 
 import lombok.Getter;
 

@@ -1,9 +1,9 @@
-package LLd.parkingLot;
+package LLd.parkingLot.service;
 
-import LLd.parkingLot.entities.ParkingBuilding;
-import LLd.parkingLot.entities.ParkingSlot;
-import LLd.parkingLot.entities.Ticket;
-import LLd.parkingLot.factory.vehicleFactory.vehicle;
+import LLd.parkingLot.model.ParkingBuilding;
+import LLd.parkingLot.model.ParkingSlot;
+import LLd.parkingLot.model.Ticket;
+import LLd.parkingLot.vehicleFactory.vehicle;
 import LLd.parkingLot.paymentStrategy.PaymentStrategy;
 
 import java.time.LocalDateTime;
@@ -50,7 +50,7 @@ public class ParkingManageMenSystem {
 
     }
     
-    public  void checkOut(Ticket ticket,PaymentStrategy paymentStrategy){
+    public  synchronized void checkOut(Ticket ticket,PaymentStrategy paymentStrategy){
         if(ticket==null||ticket.closed){
             System.out.println("invalid ticket");
             return;
