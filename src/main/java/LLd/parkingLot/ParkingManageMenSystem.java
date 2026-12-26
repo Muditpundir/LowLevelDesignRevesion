@@ -41,19 +41,26 @@ public class ParkingManageMenSystem {
         return ticket;
     }
     public void printTicket(Ticket ticket){
+        System.out.println("Here is ur genrated ticket");
         System.out.println("----- Info -------- ");
+        System.out.println("Parking type " +ticket.slot.getParkingType());
         System.out.println("Entry time: "+ ticket.entryTime.toString());
-        System.out.println(ticket.slot.getParkingType());
+        System.out.println("Ticket id "+ticket.ticketId);
+        System.out.println();
+
     }
     
     public  void checkOut(Ticket ticket,PaymentStrategy paymentStrategy){
+        if(ticket==null){
+            System.out.println("No ticket assigned");
+        }
         LocalDateTime entryTime=ticket.entryTime;
         LocalDateTime exitTime=LocalDateTime.now();
-        long hoursBetween = ChronoUnit.MINUTES.between(
+        long min = ChronoUnit.MINUTES.between(
                 entryTime,
                 exitTime
         );
-        paymentStrategy.processPayment(hoursBetween*10);
+        paymentStrategy.processPayment(min*ticket.slot.getParkingType().price);
         ticket.slot.setOccupied(false);
         //Logic for
     }
