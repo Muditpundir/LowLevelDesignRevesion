@@ -20,7 +20,7 @@ public class ParkingManageMenSystem {
     }
 
 
-    public  Ticket getParkingSlot(vehicle vehicle){
+    public synchronized Ticket getParkingSlot(vehicle vehicle){
         ParkingSlot slot=building.getNearestSlotFreeForParking(vehicle);
         Ticket ticket=null;
         if(slot!=null){
@@ -34,13 +34,13 @@ public class ParkingManageMenSystem {
         }
         return  ticket;
     }
-    public  Ticket parkInSlot(vehicle vehicle,ParkingSlot slot){
+    private   Ticket parkInSlot(vehicle vehicle,ParkingSlot slot){
         slot.setOccupied(true);
         slot.setVehicletype(vehicle);
         Ticket ticket=new Ticket(slot);
         return ticket;
     }
-    public void printTicket(Ticket ticket){
+    private void printTicket(Ticket ticket){
         System.out.println("Here is ur genrated ticket");
         System.out.println("----- Info -------- ");
         System.out.println("Parking type " +ticket.slot.getParkingType());
@@ -51,17 +51,21 @@ public class ParkingManageMenSystem {
     }
     
     public  void checkOut(Ticket ticket,PaymentStrategy paymentStrategy){
-        if(ticket==null){
-            System.out.println("No ticket assigned");
+        if(ticket==null||ticket.closed){
+            System.out.println("invalid ticket");
+            return;
         }
+
         LocalDateTime entryTime=ticket.entryTime;
         LocalDateTime exitTime=LocalDateTime.now();
-        long min = ChronoUnit.MINUTES.between(
+        long hours = ChronoUnit.HOURS.between(
                 entryTime,
                 exitTime
         );
-        paymentStrategy.processPayment(min*ticket.slot.getParkingType().price);
+        paymentStrategy.processPayment(hours*ticket.slot.getParkingType().price);
         ticket.slot.setOccupied(false);
+        ticket.closed=true;
+        ticket.slot.setVehicletype(null);
         //Logic for
     }
 }

@@ -11,7 +11,7 @@ public class Floor {
 
     @Getter
     private final int floorNum;
-    private Map<ParkingType, List<ParkingSlot>> parkingSlotsMap;
+    private final Map<ParkingType, List<ParkingSlot>> parkingSlotsMap;
 
     public Floor(int floorNum){
        this.floorNum=floorNum;
@@ -28,6 +28,6 @@ public class Floor {
 
     }
     public  List<ParkingSlot> getParkingSlotList(ParkingType parkingType){
-        return  parkingSlotsMap.getOrDefault(parkingType,null);
+        return  parkingSlotsMap.getOrDefault(parkingType,List.of());
     }
 }

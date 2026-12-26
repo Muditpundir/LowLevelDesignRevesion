@@ -13,6 +13,7 @@ public class Ticket {
     public LocalDateTime entryTime;
     public ParkingSlot slot;
     public BigDecimal ticketId;
+    public  boolean closed;
 
     public Ticket(ParkingSlot slot){
         this.slot=slot;
