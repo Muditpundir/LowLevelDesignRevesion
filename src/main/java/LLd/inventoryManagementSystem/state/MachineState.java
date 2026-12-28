@@ -16,7 +16,10 @@ public abstract class MachineState {
         throw new RuntimeException("Not available to add item to Inventory");
     }
 
-    public  synchronized  void proccessPayment(InventoryMachine machine,User user, PaymentStrategy strategy){
+    public  synchronized  boolean proccessPayment(InventoryMachine machine,User user, PaymentStrategy strategy){
         throw new RuntimeException("Not available For payment");
     }
+    public  abstract MachineState next();
+
     }
+

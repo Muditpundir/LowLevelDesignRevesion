@@ -21,19 +21,26 @@ public class InventoryMachine {
     public  InventoryMachine(){
         items=new ArrayList<>();
         console=new Console();
-        state=new AvailableState();
+        state=new ServiceState();
     }
-    public  void startSelectingProducts(){state=new AvailableState();}
+    public  void addItemsToInventory(InventoryItems item){
+        state.addItems(this,item);
+    }
+    public  void machineReady(){
+       state= state.next();
+    }
+    public  void startSelectingProducts(){state=state.next();}
     public void addItemsToMyCart(Products item, User user){
         state.addItemToCart(this,item,user);
     }
-    public  void moveToCheckOut(){state=new ProcessingState();}
-    public  void processPayment(User user,PaymentStrategy strategy){state.proccessPayment(this,user,strategy);
-    state=new AvailableState();
+    public  void moveToCheckOut(){state=state.next();}
+    public  void processPayment(User user,PaymentStrategy strategy){
+      boolean done= state.proccessPayment(this,user,strategy);
+       if(done) state=state.next();
     }
 
 
-    public  void addItems(InventoryItems item){
+      void addItems(InventoryItems item){
         items.add(item);
     }
 
@@ -50,11 +57,11 @@ public class InventoryMachine {
         console.outOfStockMessage();
     }
 
-       synchronized  void proccessPayment(User user, PaymentStrategy strategy){
+       synchronized  boolean proccessPayment(User user, PaymentStrategy strategy){
         int total=getCartTotal(user);
        boolean done= strategy.processPayment(total);
-       console.proccessPaymentStatus(user,total);
-
+       console.proccessPaymentStatus(user,total,done);
+return  done;
     }
      int getCartTotal(User user){
         int total=0;

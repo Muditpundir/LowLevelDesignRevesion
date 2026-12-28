@@ -10,7 +10,11 @@ public class Console {
         System.out.println("Out of stock");
     }
 
-    public void proccessPaymentStatus(User user, int total) {
+    public void proccessPaymentStatus(User user, int total,boolean done) {
+        if(done==false){
+            System.out.println("Payment fail returning money....... sorry ");
+            return;
+        }
         System.out.println();
         System.out.println("Payment processed for user " + user.getName());
         System.out.println("Total: " + total);

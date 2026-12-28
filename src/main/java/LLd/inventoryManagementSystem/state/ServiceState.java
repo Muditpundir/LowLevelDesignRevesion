@@ -8,4 +8,9 @@ public class ServiceState extends  MachineState{
         machine.getConsole().addingItemToInventory();
         machine.addItems(item);
     }
+
+    @Override
+    public MachineState next() {
+        return new AvailableState();
+    }
 }

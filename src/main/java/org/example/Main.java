@@ -20,13 +20,14 @@ public class Main {
 
 
 
-        inventoryMachine.addItems(factory.createBiscuit(10));
-        inventoryMachine.addItems(factory.createBread(60));
-        inventoryMachine.addItems(factory.createMilk(35));
+        inventoryMachine.addItemsToInventory(factory.createBiscuit(10));
+        inventoryMachine.addItemsToInventory(factory.createBread(60));
+        inventoryMachine.addItemsToInventory(factory.createMilk(35));
+        inventoryMachine.machineReady();
 
         User user=new User("Mudit","7500");
-       inventoryMachine.startSelectingProducts();
-       inventoryMachine.addItemsToMyCart(Products.BISCUT,user);
+
+        inventoryMachine.addItemsToMyCart(Products.BISCUT,user);
         inventoryMachine.addItemsToMyCart(Products.MILK,user);
         inventoryMachine.addItemsToMyCart(Products.BISCUT,user);
         inventoryMachine.addItemsToMyCart(Products.BREAD,user);
