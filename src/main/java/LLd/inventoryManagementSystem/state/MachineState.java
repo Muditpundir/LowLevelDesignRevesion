@@ -4,8 +4,6 @@ import LLd.inventoryManagementSystem.entity.Products;
 import LLd.inventoryManagementSystem.entity.User;
 import LLd.inventoryManagementSystem.factoryItem.InventoryItems;
 import LLd.inventoryManagementSystem.paymentStrategy.PaymentStrategy;
-import LLd.inventoryManagementSystem.service.InventoryMachine;
-import lombok.Getter;
 
 public abstract class MachineState {
 

@@ -2,7 +2,6 @@ package LLd.inventoryManagementSystem.state;
 
 import LLd.inventoryManagementSystem.entity.User;
 import LLd.inventoryManagementSystem.paymentStrategy.PaymentStrategy;
-import LLd.inventoryManagementSystem.service.InventoryMachine;
 
 public class ProcessingState extends  MachineState{
 
