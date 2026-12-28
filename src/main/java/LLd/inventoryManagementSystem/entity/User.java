@@ -1,6 +1,7 @@
 package LLd.inventoryManagementSystem.entity;
 
 import LLd.inventoryManagementSystem.factoryItem.InventoryItems;
+import lombok.Data;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -24,4 +25,5 @@ public class User {
     public  void addToCart(InventoryItems items){
         cart.add(items);
     }
+    public  void emptyCart(){this.cart=new ArrayList<>();}
 }

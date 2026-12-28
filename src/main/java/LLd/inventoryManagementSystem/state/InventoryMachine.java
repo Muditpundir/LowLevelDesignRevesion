@@ -9,6 +9,7 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class InventoryMachine {
 
@@ -59,9 +60,10 @@ public class InventoryMachine {
 
        synchronized  boolean proccessPayment(User user, PaymentStrategy strategy){
         int total=getCartTotal(user);
-       boolean done= strategy.processPayment(total);
-       console.proccessPaymentStatus(user,total,done);
-return  done;
+        boolean done= strategy.processPayment(total);
+        console.proccessPaymentStatus(user,total,done);
+        if(done)user.emptyCart();
+        return  done;
     }
      int getCartTotal(User user){
         int total=0;
