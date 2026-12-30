@@ -49,6 +49,10 @@ public class AtmController {
        void addAccountToAtm(AccountDetails accountDetails){this.accountDetails.add(accountDetails);}
 
      boolean addCashToAtm(long amount){
+        if(amount<=0){
+            console.wrongInput();;
+            return ;
+        }
         atmServices.addCashToAtm(amount);
         return  true;
     }
@@ -96,7 +100,7 @@ public class AtmController {
             console.notEnoughInAccount();
             return  false;
         }
-        if(amount<0){
+        if(amount<=0){
             console.wrongInput();
             return  false;
         }
