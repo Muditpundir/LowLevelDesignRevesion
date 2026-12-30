@@ -51,7 +51,7 @@ public class AtmController {
      boolean addCashToAtm(long amount){
         if(amount<=0){
             console.wrongInput();;
-            return ;
+            return false;
         }
         atmServices.addCashToAtm(amount);
         return  true;
