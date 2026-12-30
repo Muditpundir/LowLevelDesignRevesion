@@ -14,8 +14,8 @@ public class Main {
           atmController.addCash(14000);
           atmController.addAccount(accountDetails);
           atmController.moveToAvailabeState();
-          atmController.withDrawMoney(card,3006,4500);
-          atmController.withDrawMoney(card,3006,300);
+          atmController.withDrawMoney(card,31006,4500);
+          atmController.withDrawMoney(card,3006,-100);
 //          atmController.withDrawMoney(card,3006,300);
 //          atmController.withDrawMoney(card,3006,200);
 

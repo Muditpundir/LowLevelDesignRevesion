@@ -39,6 +39,9 @@ public class AtmController {
     public  boolean withDrawMoney(Card card,long pin,long amount){
         return state.withDraw(this,card,pin,AtmOperation.WITHDRAW,amount);
     }
+    public boolean insertCard(Card card,long pin){
+        return state.validateCard(this,card,pin);
+    }
 
 
 
@@ -50,16 +53,12 @@ public class AtmController {
         return  true;
     }
      boolean performActionOnCard(Card card, long pin, AtmOperation operation){
-        boolean valid= insertAtmAndEnterPin(card,pin);
-        if(!valid)return false;
         AccountDetails accountDetails1=fetchAccount(card);
         if(accountDetails1==null)return  false;
         console.printBankBalance(accountDetails1.getBankBalance());
         return  true;
     }
        synchronized boolean performActionOnCard(Card card, long pin, AtmOperation operation, long amount){
-        boolean valid= insertAtmAndEnterPin(card,pin);
-        if(!valid)return false;
         AccountDetails accountDetails1=fetchAccount(card);
         if(accountDetails1==null)return false;
        return processWithdraw(amount,accountDetails1);
@@ -95,6 +94,10 @@ public class AtmController {
         }
         if(accountDetails1.getBankBalance()<amount){
             console.notEnoughInAccount();
+            return  false;
+        }
+        if(amount<0){
+            console.wrongInput();
             return  false;
         }
         accountDetails1.reduceAmount(amount);

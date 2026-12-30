@@ -21,5 +21,8 @@ public abstract class AtmState {
         throw new RuntimeException("Can't Withdraw amount in current state");
 
     }
+    public synchronized boolean validateCard(AtmController controller,Card card,long pin){
+        throw  new RuntimeException("Can't validate card in service mode");
+    }
 
 }

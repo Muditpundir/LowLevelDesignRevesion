@@ -36,4 +36,8 @@ public class AtmConsole {
     public  void inServiceMode(){
         System.out.println("Currently in service mode");
     }
+
+    public void wrongInput(){
+        System.out.println("We gott you");
+    }
 }

@@ -6,12 +6,19 @@ import LLd.atmDesignPattern.Entity.Card;
 public class OperatingStateAtm extends AtmState {
 
     public boolean checkBankBalance(AtmController controller, Card card, long pin, AtmOperation operation){
-       return controller.performActionOnCard(card, pin, operation);
+
+        if(validateCard(controller,card,pin)==false)return  false;
+        return controller.performActionOnCard(card, pin, operation);
     }
     public   synchronized boolean withDraw(AtmController controller, Card card, long pin, AtmOperation operation, long amount){
-      boolean pos=controller.performActionOnCard(card,pin,operation,amount);
+
+      if(validateCard(controller,card,pin)==false)return  false;
+       boolean pos=controller.performActionOnCard(card,pin,operation,amount);
        boolean suff=controller.enoughInAtm(amount);
-       if(suff==false)controller.moveToServiceState();
+       if(pos==false&&suff==false)controller.moveToServiceState();
        return pos;
+    }
+    public synchronized boolean validateCard(AtmController controller,Card card,long pin) {
+       return  controller.insertAtmAndEnterPin(card,pin);
     }
 }
