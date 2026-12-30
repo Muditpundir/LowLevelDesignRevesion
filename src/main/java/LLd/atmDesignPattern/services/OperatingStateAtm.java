@@ -14,9 +14,8 @@ public class OperatingStateAtm extends AtmState {
 
       if(validateCard(controller,card,pin)==false)return  false;
        boolean pos=controller.performActionOnCard(card,pin,operation,amount);
-       boolean suff=controller.enoughInAtm(amount);
-       if(pos==false&&suff==false)controller.moveToServiceState();
-       return pos;
+        if (!controller.enoughInAtm(1)) controller.moveToServiceState();
+        return pos;
     }
     public synchronized boolean validateCard(AtmController controller,Card card,long pin) {
        return  controller.insertAtmAndEnterPin(card,pin);
