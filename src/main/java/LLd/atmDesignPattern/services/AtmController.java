@@ -22,7 +22,7 @@ public class AtmController {
 
     public  void moveToServiceState(){
         this.state=new AtmServiceState();
-        console.inServiceMode();
+        console.show("Currently in service mode");
     }
     public  void moveToAvailabeState(){
         state=new OperatingStateAtm();
@@ -50,7 +50,7 @@ public class AtmController {
 
      boolean addCashToAtm(long amount){
         if(amount<=0){
-            console.wrongInput();;
+            console.show("Negative not accepted");;
             return false;
         }
         atmServices.addCashToAtm(amount);
@@ -59,7 +59,7 @@ public class AtmController {
      boolean performActionOnCard(Card card, long pin, AtmOperation operation){
         AccountDetails accountDetails1=fetchAccount(card);
         if(accountDetails1==null)return  false;
-        console.printBankBalance(accountDetails1.getBankBalance());
+        console.show("bank balance"+accountDetails1.getBankBalance());
         return  true;
     }
        synchronized boolean performActionOnCard(Card card, long pin, AtmOperation operation, long amount){
@@ -71,17 +71,17 @@ public class AtmController {
 
      boolean insertAtmAndEnterPin(Card card, long pin){
         if(card.getPin()==pin){
-            console.validCard();
+            console.show("Logged in");
             return  true;
         }
-        else console.invalidCard();
+        else console.show("Invalid details");
         return  false;
 
     }
        AccountDetails fetchAccount(Card card){
         AccountDetails accountDetails1=accountDetails.stream().filter(i->i.getCardDetails().equals(card)).findAny().orElse(null);
         if(accountDetails==null) {
-            console.noAccountAssociatedWithCard();
+            console.show("No account associated");
             return null;
         }
         return  accountDetails1;
@@ -93,20 +93,20 @@ public class AtmController {
        boolean processWithdraw(long amount,AccountDetails accountDetails1){
         boolean pos= atmServices.transactionPossible(amount);
         if(!pos) {
-            console.notEnoughCashInAtm();
+            console.show("Not enough in atm for withdrawl");
             return false;
         }
         if(accountDetails1.getBankBalance()<amount){
-            console.notEnoughInAccount();
+            console.show("Not enough in ur account");
             return  false;
         }
         if(amount<=0){
-            console.wrongInput();
+            console.show("Entered amount is less then 100");
             return  false;
         }
         accountDetails1.reduceAmount(amount);
         atmServices.reduceCashAmount(amount);
-        console.printBankBalance(accountDetails1.getBankBalance());
+        console.show("bank balance"+accountDetails1.getBankBalance());
         return  true;
     }
 
