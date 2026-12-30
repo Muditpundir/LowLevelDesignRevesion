@@ -1,0 +1,7 @@
+    i should have added card state also to atm machine state.
+    1.service.
+    2.Idle State
+    3. card inserted state
+    4. authenticated state would have had all other operation on withdraw and bank balance
+
+    and rather then focusing more on console or other non important things i should have focus more on state as it is the main component?
